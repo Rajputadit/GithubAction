@@ -1,0 +1,15 @@
+name: firstAction
+on: push:
+  jobs:
+    firstActions:
+      runs-on: ubuntu-latest
+      steps:
+
+        -name: get-repos-code
+          uses:action/checkout@v4
+
+        -name: valide html filw in in repo
+          run: test -f index.html
+
+        -name: valid js file in repo
+          run: test -f index.js
