@@ -1,17 +1,22 @@
+
 name: validate files
+
 on: push
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+
     steps:
-      -name: code push on repo
-      - uses: actions/checkout@v4
+      - name: Code push on repo
+        uses: actions/checkout@v4
 
-      - name: Validate files
-        run: test -f index.html
-          echo "Validating files..."
+      - name: Validate HTML file
+        run: |
+          test -f index.html
+          echo "HTML file validated successfully!"
 
-      -name: validte js file
-      -uses: test -f index.js
-          # Add your validation commands here
+      - name: Validate JS file
+        run: |
+          test -f index.js
+          echo "JS file validated successfully!"
